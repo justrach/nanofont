@@ -1,0 +1,8 @@
+@font-face { font-family: "Nanosans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/webfonts/Nanosans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Nanosans"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/webfonts/Nanosans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Nanosans"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/webfonts/Nanosans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Nanosans"; font-style: italic; font-weight: 500; font-display: swap; src: url("fonts/webfonts/Nanosans-MediumItalic.woff2") format("woff2"); }
+@font-face { font-family: "Nanosans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/webfonts/Nanosans-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Nanosans"; font-style: italic; font-weight: 600; font-display: swap; src: url("fonts/webfonts/Nanosans-SemiBoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "Nanosans"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/webfonts/Nanosans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Nanosans"; font-style: italic; font-weight: 700; font-display: swap; src: url("fonts/webfonts/Nanosans-BoldItalic.woff2") format("woff2"); }
