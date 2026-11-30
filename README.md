@@ -11,7 +11,7 @@
 
 ## Install
 
-[Download the repository as a zip](https://github.com/justrach/nanofont/archive/refs/heads/main.zip), then install the eight files in `fonts/ttf`.
+The current version is 0.0.2. Download `Nanosans-0.0.2.zip` from the [latest release](https://github.com/justrach/nanofont/releases/latest), unzip it, then install the eight files in `fonts/ttf`.
 
 | System | How |
 | --- | --- |

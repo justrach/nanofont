@@ -17,7 +17,7 @@ from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 FAMILY = "Nanosans"
-VERSION = "1.000"
+VERSION = "0.0.2"
 ROUND = 0.09      # convex corner size as a share of the stem width
 INNER = 0.3       # inner (concave) corners get this share of ROUND
 REACH = 1.3       # how far the curve reaches along each edge, relative to a circular arc
@@ -140,7 +140,8 @@ def make(src, outdir):
         S(1, FAMILY + " " + w); S(2, "Italic" if it else "Regular"); S(16, FAMILY); S(17, style)
     S(3, VERSION + ";" + ps); S(4, FAMILY + " " + style); S(5, "Version " + VERSION); S(6, ps)
     S(10, "Geist with softened, continuous corners. The interface face of NanoHarness.")
-    f["head"].fontRevision = float(VERSION)
+    major, minor, patch = (int(x) for x in VERSION.split("."))
+    f["head"].fontRevision = major + minor / 10 + patch / 1000   # 0.0.2 -> 0.002
     os.makedirs(os.path.join(outdir, "ttf"), exist_ok=True); os.makedirs(os.path.join(outdir, "webfonts"), exist_ok=True)
     f.flavor = None; f.save(os.path.join(outdir, "ttf", ps + ".ttf"))
     f.flavor = "woff2"; f.save(os.path.join(outdir, "webfonts", ps + ".woff2"))
