@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Source of docs/specimen.png. Render at 1400 x 1030 CSS px, 2x scale; see README, "Build". -->
+<meta charset="utf-8">
+<title>Nanosans specimen</title>
+<style>
+@font-face { font-family: "Nanosans"; font-weight: 400; src: url("../fonts/webfonts/Nanosans-Regular.woff2"); }
+@font-face { font-family: "Nanosans"; font-weight: 400; font-style: italic; src: url("../fonts/webfonts/Nanosans-Italic.woff2"); }
+@font-face { font-family: "Nanosans"; font-weight: 500; src: url("../fonts/webfonts/Nanosans-Medium.woff2"); }
+@font-face { font-family: "Nanosans"; font-weight: 500; font-style: italic; src: url("../fonts/webfonts/Nanosans-MediumItalic.woff2"); }
+@font-face { font-family: "Nanosans"; font-weight: 600; src: url("../fonts/webfonts/Nanosans-SemiBold.woff2"); }
+@font-face { font-family: "Nanosans"; font-weight: 600; font-style: italic; src: url("../fonts/webfonts/Nanosans-SemiBoldItalic.woff2"); }
+@font-face { font-family: "Nanosans"; font-weight: 700; src: url("../fonts/webfonts/Nanosans-Bold.woff2"); }
+@font-face { font-family: "Nanosans"; font-weight: 700; font-style: italic; src: url("../fonts/webfonts/Nanosans-BoldItalic.woff2"); }
+@font-face { font-family: "Nanosans Mono"; font-weight: 400; src: url("../fonts/webfonts/NanosansMono-Regular.woff2"); }
+@font-face { font-family: "Nanosans Mono"; font-weight: 700; src: url("../fonts/webfonts/NanosansMono-Bold.woff2"); }
+@font-face { font-family: "Geist"; font-weight: 700; src: url("../sources/geist/Geist-Bold.ttf"); }
+:root { --bg: #FAF8F3; --card: #F3EEE6; --line: #E3DACB; --fg: #29261F; --muted: #6B6154; --accent: #B5722A; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1400px; height: 1030px; background: var(--bg); color: var(--fg); font-family: "Nanosans", sans-serif; padding: 48px 48px 0; overflow: hidden; }
+h1 { font-size: 147px; font-weight: 700; line-height: 1; margin: 6px 0 0 4px; letter-spacing: 0; }
+.sub { font-size: 18px; color: var(--muted); margin: 36px 0 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; height: 262px; padding: 20px 24px; }
+.card small { font-size: 12px; color: var(--muted); }
+.card div { font-size: 189px; font-weight: 700; line-height: 1; margin: 14px 0 0 8px; }
+.geist { font-family: "Geist"; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+.cols > div:last-child { padding-left: 10px; }
+h2 { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 16px; }
+.w { font-size: 44px; line-height: 55px; margin: 0; }
+.chars { font-size: 26px; line-height: 38px; margin: 0; }
+.text { font-size: 16px; line-height: 25px; margin: 0; max-width: 620px; }
+.mono { font-family: "Nanosans Mono", monospace; font-size: 17px; line-height: 27px; margin: 0; white-space: pre; }
+.mono b { font-weight: 700; }
+.gap { margin-top: 30px; }
+</style>
+<h1>Nanosans</h1>
+<p class="sub">Geist with softened corners and a looser rhythm, and a mono to match. The interface faces of NanoHarness.</p>
+<div class="pair">
+  <div class="card"><small>Geist Bold</small><div class="geist">ELk4</div></div>
+  <div class="card"><small>Nanosans Bold</small><div>ELk4</div></div>
+</div>
+<div class="cols">
+  <div>
+    <h2>WEIGHTS</h2>
+    <p class="w" style="font-weight:400">Regular 400 <i>Italic</i></p>
+    <p class="w" style="font-weight:500">Medium 500 <i>Italic</i></p>
+    <p class="w" style="font-weight:600">SemiBold 600 <i>Italic</i></p>
+    <p class="w" style="font-weight:700">Bold 700 <i>Italic</i></p>
+  </div>
+  <div>
+    <h2>CHARACTERS</h2>
+    <p class="chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+    <p class="chars">abcdefghijklmnopqrstuvwxyz</p>
+    <p class="chars">0123456789 àéîõüçñß &amp;@#%→ {}[]()</p>
+    <h2 class="gap">TEXT</h2>
+    <p class="text">Run your coding agents, review their diffs, and ship from one native workspace. Each tab and pane owns its selection and composer picks: agent, model, reasoning.</p>
+    <h2 class="gap">NANOSANS MONO</h2>
+    <p class="mono"><b>zig build test --summary all</b>
+const cells = @max(1, @round(value * scale));  // 0O 1lI {} []</p>
+  </div>
+</div>

@@ -2,12 +2,12 @@
 
 **Geist with softened corners and a looser rhythm.** Nanosans is the interface typeface of [NanoHarness](https://github.com/justrach/nanoharness): the letter shapes and vertical metrics of [Geist](https://github.com/vercel/geist-font), with every sharp corner replaced by a small continuous curve so the text sits with rounded bubbles, cards and controls, and with more room between letters so small interface text is easier to read.
 
-![Nanosans specimen: Geist Bold and Nanosans Bold side by side, the four weights with italics, and the character set](docs/specimen.png)
+![Nanosans specimen: Geist Bold and Nanosans Bold side by side, the four weights with italics, the character set, and two lines of code in Nanosans Mono](docs/specimen.png)
 
 - **Close to Geist.** Letter widths, vertical metrics and OpenType features are unchanged, so line heights stay put. Kerning is looser and the word space wider, which makes typical interface text about 2% wider than Geist.
 - **Eight styles.** Regular, Medium, SemiBold and Bold, each with an italic.
 - **A mono to match.** Nanosans Mono is [Google Sans Code](https://github.com/googlefonts/googlesans-code) with the same softened corners, in the same eight styles, for code and terminal text.
-- **Small.** About 40 KB per style as WOFF2.
+- **Small.** About 40 KB per Nanosans style as WOFF2, and about 28 KB per Nanosans Mono style.
 - **Free.** SIL Open Font License 1.1, the same licence as Geist.
 
 ## Install
@@ -67,7 +67,7 @@ For columns of numbers, turn on tabular figures:
 
 Each style comes as TrueType in `fonts/ttf` and as WOFF2 in `fonts/webfonts`. Nanosans Mono has the same eight styles, in files named `NanosansMono-Regular`, `NanosansMono-Italic` and so on.
 
-Every style has the same 975 glyphs as Geist, covering Latin and Cyrillic. The OpenType features are Geist's too:
+Every Nanosans style has the same 975 glyphs as Geist, covering Latin and Cyrillic. The OpenType features are Geist's too:
 
 | Feature | Tags |
 | --- | --- |
@@ -107,9 +107,9 @@ The capital I has serifs by default, so it cannot be mistaken for a lowercase l.
 
 Letter shapes, letter widths and line heights are otherwise Geist's. Lines run about 2% wider in Regular and about 3% wider in Bold, so check labels that sit in fixed-width rows.
 
-![Nanosans in a NanoHarness-style interface, in light and dark themes](docs/interface.png)
+![Nanosans and Nanosans Mono in a NanoHarness-style interface, in light and dark themes](docs/interface.png)
 
-The interface image is a mock drawn from NanoHarness's design document, not a screenshot of the app.
+The interface image is a mock drawn from NanoHarness's design document, not a screenshot of the app. The interface text is Nanosans and the code is Nanosans Mono.
 
 ## Build
 
@@ -152,15 +152,27 @@ MIX=0 python3 tools/build.py sources/geist fonts
 
 To build other Geist weights, add their TrueType files to `sources/geist`, run the script again, and add matching `@font-face` rules to `nanosans.css`.
 
+The two images in this README are drawn by `docs/specimen.html` and `docs/interface.html`, which load the fonts from `fonts/webfonts`. After a rebuild, render them again with Chrome from the repository root:
+
+```bash
+chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1400,1030 --screenshot=docs/specimen.png "file://$PWD/docs/specimen.html"
+```
+
+```bash
+chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1480,1674 --screenshot=docs/interface.png "file://$PWD/docs/interface.html"
+```
+
+Here `chrome` stands for the Chrome binary, which on macOS is `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`.
+
 ## Limits
 
-- **Unhinted.** Geist's hinting does not fit the changed outlines, so it is removed. This makes no difference on macOS. Small text on Windows may look softer than Geist.
-- **Four weights.** Only the weights NanoHarness bundles are built. Geist's Thin, ExtraLight, Light, ExtraBold and Black are not included.
+- **Unhinted.** The original hinting does not fit the changed outlines, so it is removed from both families. This makes no difference on macOS. Small text on Windows may look softer than Geist or Google Sans Code.
+- **Four weights.** Only the weights NanoHarness bundles are built. Geist's Thin, ExtraLight, Light, ExtraBold and Black are not included, and neither are Google Sans Code's Light and ExtraBold.
 - **Static fonts only.** There is no variable font.
 
 ## Licence
 
-Nanosans is licensed under the [SIL Open Font License 1.1](OFL.txt), the same licence as Geist. You can use it in personal and commercial work, bundle it with software, and modify it. You cannot sell the font files on their own.
+Nanosans and Nanosans Mono are licensed under the [SIL Open Font License 1.1](OFL.txt), the same licence as Geist and Google Sans Code. You can use them in personal and commercial work, bundle them with software, and modify them. You cannot sell the font files on their own.
 
 Geist is Copyright 2024 The Geist Project Authors and was designed by Basement.studio and Vercel. The original fonts and their licence are in `sources/geist`.
 
