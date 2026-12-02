@@ -1,17 +1,18 @@
 # Nanosans
 
-**Geist with softened corners.** Nanosans is the interface typeface of [NanoHarness](https://github.com/justrach/nanoharness): the letter shapes, spacing and metrics of [Geist](https://github.com/vercel/geist-font), with every sharp corner replaced by a small continuous curve so the text sits with rounded bubbles, cards and controls.
+**Geist with softened corners and a looser rhythm.** Nanosans is the interface typeface of [NanoHarness](https://github.com/justrach/nanoharness): the letter shapes and vertical metrics of [Geist](https://github.com/vercel/geist-font), with every sharp corner replaced by a small continuous curve so the text sits with rounded bubbles, cards and controls, and with more room between letters so small interface text is easier to read.
 
 ![Nanosans specimen: Geist Bold and Nanosans Bold side by side, the four weights with italics, and the character set](docs/specimen.png)
 
-- **Drop-in for Geist.** Advance widths, kerning, vertical metrics and OpenType features are unchanged, so swapping the family does not move a layout.
+- **Close to Geist.** Letter widths, vertical metrics and OpenType features are unchanged, so line heights stay put. Kerning is looser and the word space wider, which makes typical interface text about 2% wider than Geist.
 - **Eight styles.** Regular, Medium, SemiBold and Bold, each with an italic.
+- **A mono to match.** Nanosans Mono is [Google Sans Code](https://github.com/googlefonts/googlesans-code) with the same softened corners, in the same eight styles, for code and terminal text.
 - **Small.** About 40 KB per style as WOFF2.
 - **Free.** SIL Open Font License 1.1, the same licence as Geist.
 
 ## Install
 
-The current version is 0.0.2. Download `Nanosans-0.0.2.zip` from the [latest release](https://github.com/justrach/nanofont/releases/latest), unzip it, then install the eight files in `fonts/ttf`.
+The current version is 0.0.3. Download `Nanosans-0.0.3.zip` from the [latest release](https://github.com/justrach/nanofont/releases/latest), unzip it, then install the files in `fonts/ttf`: eight for Nanosans and eight for Nanosans Mono.
 
 | System | How |
 | --- | --- |
@@ -25,7 +26,7 @@ From a terminal on macOS:
 git clone https://github.com/justrach/nanofont.git && cp nanofont/fonts/ttf/*.ttf ~/Library/Fonts/
 ```
 
-The family appears as **Nanosans** in font menus.
+The families appear as **Nanosans** and **Nanosans Mono** in font menus.
 
 ## Use on the web
 
@@ -39,9 +40,13 @@ Copy `nanosans.css` and the `fonts/webfonts` folder into your site, keeping them
 body {
   font-family: "Nanosans", system-ui, sans-serif;
 }
+
+code, pre {
+  font-family: "Nanosans Mono", ui-monospace, monospace;
+}
 ```
 
-`nanosans.css` declares all eight styles with `font-display: swap`. A browser only downloads the styles a page uses.
+`nanosans.css` declares all sixteen styles, eight per family, with `font-display: swap`. A browser only downloads the styles a page uses.
 
 For columns of numbers, turn on tabular figures:
 
@@ -60,7 +65,7 @@ For columns of numbers, turn on tabular figures:
 | SemiBold, SemiBold Italic | 600 | `Nanosans-SemiBold`, `Nanosans-SemiBoldItalic` |
 | Bold, Bold Italic | 700 | `Nanosans-Bold`, `Nanosans-BoldItalic` |
 
-Each style comes as TrueType in `fonts/ttf` and as WOFF2 in `fonts/webfonts`.
+Each style comes as TrueType in `fonts/ttf` and as WOFF2 in `fonts/webfonts`. Nanosans Mono has the same eight styles, in files named `NanosansMono-Regular`, `NanosansMono-Italic` and so on.
 
 Every style has the same 975 glyphs as Geist, covering Latin and Cyrillic. The OpenType features are Geist's too:
 
@@ -71,7 +76,13 @@ Every style has the same 975 glyphs as Geist, covering Latin and Cyrillic. The O
 | Superscripts, subscripts, ordinals | `sups`, `subs`, `sinf`, `ordn` |
 | Case-sensitive punctuation | `case` |
 | Ligatures | `liga`, `dlig` |
-| Stylistic sets | `ss01` to `ss11` |
+| Stylistic sets | `ss01` to `ss11` (`ss05` gives Geist's plain capital I) |
+
+## Nanosans Mono
+
+Nanosans Mono is Google Sans Code with its corners softened the same way as Nanosans, so code and terminal text match the interface text beside them. The corner size is matched to Nanosans at each weight.
+
+Nothing else changes from Google Sans Code. Every character is the same width, 0.6 of the font size, and the 687 glyphs, the accents and the `ss01` stylistic set are the originals. Each style is about 28 KB as WOFF2.
 
 ## How it differs from Geist
 
@@ -79,7 +90,22 @@ Every sharp corner and stroke end is replaced by a continuous curve, the kind ma
 
 The corner size follows the stroke weight, so Bold corners are rounder than Regular ones. Inner corners get a smaller curve than outer ones.
 
-Nothing else changes. Nanosans can replace Geist in an existing design without reflowing text.
+The spacing is looser than Geist's in two ways:
+
+- **Kerning.** Geist kerns almost every pair of letters closer together, which reads as cramped at 11 to 13 px. Nanosans keeps half of that tightening. Pairs that Geist pushes apart are left alone.
+- **Word space.** 270 units, where 1000 units is the font size. Geist's is 250 in Regular and narrower in the heavier weights.
+
+Together these bring the gaps between letters close to those of [Katagami Round](https://github.com/Kevin-Liu-01/Katagami), which the spacing was measured against. No Katagami outlines are used.
+
+The capital I has serifs by default, so it cannot be mistaken for a lowercase l. This is Geist's own alternate from `ss05`. Turning `ss05` on brings the plain I back:
+
+```css
+.plain-i {
+  font-feature-settings: "ss05";
+}
+```
+
+Letter shapes, letter widths and line heights are otherwise Geist's. Lines run about 2% wider in Regular and about 3% wider in Bold, so check labels that sit in fixed-width rows.
 
 ![Nanosans in a NanoHarness-style interface, in light and dark themes](docs/interface.png)
 
@@ -87,7 +113,7 @@ The interface image is a mock drawn from NanoHarness's design document, not a sc
 
 ## Build
 
-One script generates all sixteen font files from the Geist files in `sources/geist`. It needs Python 3 with `fonttools` and `brotli`:
+One script generates the font files from the sources in `sources/`. It needs Python 3 with `fonttools` and `brotli`:
 
 ```bash
 pip install fonttools brotli
@@ -97,7 +123,13 @@ pip install fonttools brotli
 python3 tools/build.py sources/geist fonts
 ```
 
-The corner shape is set by four constants at the top of `tools/build.py`:
+```bash
+python3 tools/build.py sources/googlesanscode fonts
+```
+
+The first command builds Nanosans from Geist. The second builds Nanosans Mono from Google Sans Code's two variable fonts, at weights 400, 500, 600 and 700.
+
+The corner shape and the spacing are set by constants at the top of `tools/build.py`:
 
 | Constant | Value | What it controls |
 | --- | --- | --- |
@@ -105,8 +137,18 @@ The corner shape is set by four constants at the top of `tools/build.py`:
 | `INNER` | `0.3` | Size of an inner corner, as a share of `ROUND`. |
 | `REACH` | `1.3` | How far the curve runs along each edge, relative to a circular arc. |
 | `HANDLE` | `0.72` | How tightly the curve hugs the corner. `0.56` would give a circular arc. |
+| `KERN` | `0.5` | Share of Geist's tightening kerning that is kept. `1` is Geist's kerning. |
+| `WORDSPACE` | `0.27` | Width of the word space, as a share of the font size. `0` keeps Geist's. |
+| `PROMOTE` | `ss05` | Stylistic sets whose alternates become the default. `ss05` is the capital I with serifs. |
+| `TRACK` | `0` | Units of space added to each side of every glyph. |
 
 The stem width is measured from the lowercase `l` of each source font, which is how the corner size tracks the weight.
+
+`ROUND`, `KERN`, `WORDSPACE`, `PROMOTE` and `TRACK` can also be set from the environment for one build. `MIX=0` turns the spacing changes and the serifed I off together, which gives Geist's spacing with softened corners:
+
+```bash
+MIX=0 python3 tools/build.py sources/geist fonts
+```
 
 To build other Geist weights, add their TrueType files to `sources/geist`, run the script again, and add matching `@font-face` rules to `nanosans.css`.
 
@@ -121,3 +163,5 @@ To build other Geist weights, add their TrueType files to `sources/geist`, run t
 Nanosans is licensed under the [SIL Open Font License 1.1](OFL.txt), the same licence as Geist. You can use it in personal and commercial work, bundle it with software, and modify it. You cannot sell the font files on their own.
 
 Geist is Copyright 2024 The Geist Project Authors and was designed by Basement.studio and Vercel. The original fonts and their licence are in `sources/geist`.
+
+Google Sans Code is Copyright 2025 The Google Sans Code Project Authors and is also licensed under the SIL Open Font License 1.1. The original fonts and their licence are in `sources/googlesanscode`. "Google Sans Code" is a trademark of Google LLC. Nanosans Mono is a modified version and is not affiliated with or endorsed by Google.
