@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Source of docs/interface.png: a mock drawn from NanoHarness's design document, in light and dark.
+     Render at 1480 x 1674 CSS px, 2x scale; see README, "Build". -->
+<meta charset="utf-8">
+<title>Nanosans in an interface</title>
+<style>
+@font-face { font-family: "Nanosans"; font-weight: 400; src: url("../fonts/webfonts/Nanosans-Regular.woff2"); }
+@font-face { font-family: "Nanosans"; font-weight: 500; src: url("../fonts/webfonts/Nanosans-Medium.woff2"); }
+@font-face { font-family: "Nanosans"; font-weight: 600; src: url("../fonts/webfonts/Nanosans-SemiBold.woff2"); }
+@font-face { font-family: "Nanosans"; font-weight: 700; src: url("../fonts/webfonts/Nanosans-Bold.woff2"); }
+@font-face { font-family: "Nanosans Mono"; font-weight: 400; src: url("../fonts/webfonts/NanosansMono-Regular.woff2"); }
+@font-face { font-family: "Nanosans Mono"; font-weight: 500; src: url("../fonts/webfonts/NanosansMono-Medium.woff2"); }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1480px; background: #8B8884; display: flex; flex-direction: column; gap: 16px; }
+.app { --bg: #EDE9E1; --pane: #FAF8F3; --card: #F3EEE6; --line: #E0D8CA; --fg: #29261F; --muted: #6B6154; --faint: #9A9184;
+  --accent: #B87333; --chip: #F3E4CF; --hit: #F7F4EE; --blue: #5B8DB8; --track: #E3DACB;
+  height: 829px; background: var(--bg); color: var(--fg); font-family: "Nanosans", sans-serif; font-size: 13px; line-height: 20px;
+  display: grid; grid-template-columns: 244px 1fr 1fr 316px; gap: 7px; padding: 7px 7px 7px 0; font-variant-numeric: tabular-nums; }
+.app.dark { --bg: #201D1A; --pane: #1C1A17; --card: #2A2622; --line: #37322C; --fg: #EFEAE1; --muted: #B1A899; --faint: #857C70;
+  --accent: #D49A52; --chip: #3A2E20; --hit: #2B2723; --blue: #6FA3CF; --track: #3A352F; }
+.side { padding: 14px 16px 12px; display: flex; flex-direction: column; }
+.dots { display: flex; gap: 8px; margin: 6px 4px 28px; } .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--track); }
+h6 { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; color: var(--muted); margin: 10px 8px 8px; }
+.side a { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-radius: 7px; font-size: 13px; height: 32px; margin-bottom: 2px; }
+.side a b { font-weight: 400; font-size: 11px; color: var(--faint); }
+.side a.on { background: var(--hit); font-weight: 500; }
+.side a.nav { font-size: 11px; color: var(--muted); height: 29px; }
+.acct { margin-top: auto; border-top: 1px solid var(--line); padding: 12px 8px 0; display: flex; gap: 9px; align-items: center; }
+.av { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--pane); font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+.acct strong { display: block; font-weight: 500; line-height: 17px; } .acct small { font-size: 11px; color: var(--faint); line-height: 15px; display: block; }
+.pane { background: var(--pane); border: 1px solid var(--line); border-radius: 10px; padding: 12px 20px 12px; display: flex; flex-direction: column; min-width: 0; }
+.tabs { display: flex; gap: 6px; align-items: center; font-size: 12px; margin: 0 -6px 14px; }
+.tabs span { padding: 3px 10px; border-radius: 6px; color: var(--muted); } .tabs .on { background: var(--card); color: var(--fg); font-weight: 500; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.box strong { font-weight: 500; font-size: 12px; display: block; margin-bottom: 4px; } .box span { color: var(--muted); font-size: 12px; }
+.worked { color: var(--muted); margin: 14px 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+p { margin: 0 0 14px; } b { font-weight: 600; } u { text-underline-offset: 2px; text-decoration-thickness: 1px; }
+code { font-family: "Nanosans Mono", monospace; font-size: 12px; background: var(--chip); color: var(--accent); border-radius: 4px; padding: 1px 4px; }
+.plain code { background: var(--card); color: var(--fg); padding: 4px 8px; border-radius: 6px; }
+.plain { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; } .plain span { font-size: 12px; color: var(--muted); }
+.time { font-size: 11px; color: var(--faint); }
+.bubble { align-self: flex-end; background: var(--card); border-radius: 12px; padding: 10px 14px; width: 318px; margin: 6px 0 4px; }
+ul { margin: 0; padding: 0; list-style: none; } li { padding-left: 18px; position: relative; margin-bottom: 5px; }
+li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.composer { margin-top: auto; border: 1px solid var(--line); border-radius: 14px; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; color: var(--muted); background: var(--pane); }
+.send { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--pane); display: grid; place-items: center; font-size: 14px; font-weight: 700; }
+.foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 11px; color: var(--muted); }
+.foot span { border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; } .foot em { font-style: normal; margin-left: auto; }
+.ctx h3 { font-size: 16px; font-weight: 600; margin: 8px 0 14px; } .ctx > p { color: var(--muted); }
+.saved { font-size: 13px; } .saved b { font-weight: 600; }
+.bar { height: 9px; margin: 8px 0; display: flex; }
+.bar i { height: 100%; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px); }
+.bar i:nth-child(1) { width: 25%; color: var(--faint); } .bar i:nth-child(2) { width: 46%; color: var(--accent); } .bar i:nth-child(3) { width: 29%; color: var(--blue); }
+.box small { font-size: 11px; color: var(--faint); line-height: 17px; display: block; }
+.kv { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12px; } .kv:first-of-type { margin-top: 12px; } .kv:last-of-type { border: 0; margin-bottom: 8px; }
+.meter { height: 4px; border-radius: 2px; background: var(--track); margin: 8px 0 3px; overflow: hidden; } .meter i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+.row { display: flex; justify-content: space-between; align-items: baseline; } .row small { display: inline; }
+.note { margin-top: auto; } .note strong { font-weight: 600; font-size: 13px; }
+</style>
+<template id="app">
+  <aside class="side">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <h6>SPACES</h6>
+    <a class="on">nanoharness<b>4</b></a><a>nanoui<b>2</b></a><a>codegraff<b>7</b></a>
+    <h6>SESSIONS</h6>
+    <a class="on">Release v0.2.249<b>1h 15m</b></a><a>Zigrepper OAuth billing<b>12s</b></a><a>nanoattention preview<b>36.0s</b></a><a>When is DiSA useful<b>12s</b></a><a>Changelog fixture<b>6/6</b></a>
+    <h6>NAVIGATION</h6>
+    <a class="nav">Files</a><a class="nav">Terminal</a><a class="nav">Settings</a>
+    <div class="acct"><span class="av">R</span><div><strong>Synced workspace</strong><small>2 devices signed in</small></div></div>
+  </aside>
+  <section class="pane">
+    <div class="tabs"><span class="on">Release v0.2.249</span><span>Try ACP v2 Preview</span><span>+</span></div>
+    <div class="box"><strong>Update</strong><span>Harness updated to v0.2.249 — picking this run back up</span></div>
+    <div class="worked">› Worked for 1h 15m</div>
+    <p>Published <u>Codegraff</u> <code>v0.302.74.85</code> as the latest stable release. It includes <u>#1946</u>: bare unknown commands now return a usage error, and <code>graff --version</code> prints one line.</p>
+    <p>Opened <u>NanoHarness #296</u> for review. It connects <b>Try ACP v2 Preview</b> to Graff's worker sessions and shows handoffs between workers while the parent stays available. It is <b>not merged</b>; ACP v1 remains the default.</p>
+    <p>Verified all nine release assets. Using the downloaded binary, Nano's adapter tracked two workers, then reconnected and answered a follow-up with the earlier conversation intact.</p>
+    <div class="time">Nov 30, 1:20 PM</div>
+    <div class="composer">Ask anything…<span class="send">↑</span></div>
+    <div class="foot"><span>graff</span><span>Opus · High</span><em>23% · 41,208 tokens</em></div>
+  </section>
+  <section class="pane">
+    <div class="tabs"><span class="on">Zigrepper OAuth billing</span></div>
+    <p>Implementation: <code>0359cfab</code>. Integration docs: <code>1e239a7e</code>. <b>Not deployed; no real credits were charged.</b></p>
+    <div class="bubble">Harness restarted while background work you started was still running. Check what was in progress, then start again whatever still needs to finish.</div>
+    <div class="worked">› Worked for 12s</div>
+    <p>Nothing needed restarting. The working tree is clean, and the saved gateway test run finished with <b>37 passed, 0 failed</b>.</p>
+    <div class="plain"><span>Read</span><code>contact-v034.png</code></div>
+    <div class="plain"><span>Run</span><code>ffprobe -v error -show_entries format=duration</code></div>
+    <ul><li><b>Playable 36.0s Preview MP4</b> at 960×540, exact 60 fps pacing</li><li><b>Full-res 1920×1080 Hero Stills</b> in <u>preview-stills</u></li></ul>
+    <div class="composer">Reply…<span class="send">↑</span></div>
+    <div class="foot"><span>codex</span><span>GPT · Medium</span><em>61% · 120,774 tokens</em></div>
+  </section>
+  <aside class="pane ctx">
+    <h3>Context</h3>
+    <p>Settings pages use 16 / 13 / 12 px.</p>
+    <div class="box"><div class="saved"><b>184,302</b> saved by graff</div><div class="bar"><i></i><i></i><i></i></div><small>In context 41,208 · Tool output 120,774 · Compaction 63,528</small></div>
+    <div class="kv"><span>Prompt cache</span><span>1,204,880</span></div>
+    <div class="kv"><span>Session</span><span>5h window</span></div>
+    <div class="kv"><span>Weekly</span><span>resets Thu 09:00</span></div>
+    <div class="box"><div class="row"><span style="font-weight:500">Claude Max</span><small>Active</small></div>
+      <div class="meter"><i style="width:38%"></i></div><small>5h · 38% · resets in 2h 41m</small>
+      <div class="meter"><i style="width:71%"></i></div><small>Week · 71% · resets Thu</small></div>
+    <div class="box note"><strong>Codegraff engine updated</strong><span>v0.302.74.84 → </span><code>v0.302.74.85</code><small style="margin-top:8px">New chats use it. Open chats stay on v0.302.74.84.</small></div>
+  </aside>
+</template>
+<div class="app"></div>
+<div class="app dark"></div>
+<script>
+document.querySelectorAll(".app").forEach(function (a) { a.appendChild(document.getElementById("app").content.cloneNode(true)); });
+</script>
