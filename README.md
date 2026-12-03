@@ -1,5 +1,10 @@
 # Nanosans
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/outline-dark.svg">
+  <img src="docs/outline-light.svg" alt="The word Nanosans drawn as outlines, with every point and handle, its ascender, cap height, x-height, baseline and descender lines, and the advance width of each letter">
+</picture>
+
 **Geist with softened corners and a looser rhythm.** Nanosans is the interface typeface of [NanoHarness](https://github.com/justrach/nanoharness): the letter shapes and vertical metrics of [Geist](https://github.com/vercel/geist-font), with every sharp corner replaced by a small continuous curve so the text sits with rounded bubbles, cards and controls, and with more room between letters so small interface text is easier to read.
 
 ![Nanosans specimen: Geist Bold and Nanosans Bold side by side, the four weights with italics, the character set, and two lines of code in Nanosans Mono](docs/specimen.png)
@@ -80,6 +85,11 @@ Every Nanosans style has the same 975 glyphs as Geist, covering Latin and Cyrill
 
 ## Nanosans Mono
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/mono-dark.svg">
+  <img src="docs/mono-light.svg" alt="Nanosans Mono drawn as outlines with each letter in a cell 1200 units wide, above a block of Zig code, the eight styles and the characters that are easy to confuse">
+</picture>
+
 Nanosans Mono is Google Sans Code with its corners softened the same way as Nanosans, so code and terminal text match the interface text beside them. The corner size is matched to Nanosans at each weight.
 
 Nothing else changes from Google Sans Code. Every character is the same width, 0.6 of the font size, and the 687 glyphs, the accents and the `ss01` stylistic set are the originals. Each style is about 28 KB as WOFF2.
@@ -152,7 +162,13 @@ MIX=0 python3 tools/build.py sources/geist fonts
 
 To build other Geist weights, add their TrueType files to `sources/geist`, run the script again, and add matching `@font-face` rules to `nanosans.css`.
 
-The two images in this README are drawn by `docs/specimen.html` and `docs/interface.html`, which load the fonts from `fonts/webfonts`. After a rebuild, render them again with Chrome from the repository root:
+The outline drawings in this README are SVG files written by a second script, in the Codegraff light and dark colours. It reads the fonts in `fonts/ttf` and uses `hb-shape` for kerning when HarfBuzz is installed:
+
+```bash
+python3 tools/drawing.py
+```
+
+The specimen and interface images are drawn by `docs/specimen.html` and `docs/interface.html`, which load the fonts from `fonts/webfonts`. After a rebuild, render them again with Chrome from the repository root:
 
 ```bash
 chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1400,1030 --screenshot=docs/specimen.png "file://$PWD/docs/specimen.html"
