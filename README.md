@@ -1,19 +1,74 @@
-# Nanosans
+# Nanosans and Nanosans Mono
+
+Two typefaces made for [NanoHarness](https://github.com/justrach/nanoharness): **Nanosans** for interface text and **Nanosans Mono** for code. Both have the same softened corners, so they sit together on one screen.
+
+| | Nanosans | Nanosans Mono |
+| --- | --- | --- |
+| For | Interface text | Code and terminal text |
+| Built from | [Geist](https://github.com/vercel/geist-font) | [Google Sans Code](https://github.com/googlefonts/googlesans-code) |
+| Widths | Proportional | Every character 0.6 of the font size |
+| Styles | Regular, Medium, SemiBold, Bold, each with an italic | The same eight |
+| Glyphs | 975 | 687 |
+| WOFF2 size | About 40 KB per style | About 28 KB per style |
+| Files | `Nanosans-*.ttf`, `Nanosans-*.woff2` | `NanosansMono-*.ttf`, `NanosansMono-*.woff2` |
+| Details | [Nanosans](#nanosans) | [Nanosans Mono](#nanosans-mono) |
+
+Both are free under the SIL Open Font License 1.1. [Install](#install) · [Use on the web](#use-on-the-web) · [Build](#build)
+
+## Nanosans
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/outline-dark.svg">
   <img src="docs/outline-light.svg" alt="The word Nanosans drawn as outlines, with every point and handle, its ascender, cap height, x-height, baseline and descender lines, and the advance width of each letter">
 </picture>
 
-**Geist with softened corners and a looser rhythm.** Nanosans is the interface typeface of [NanoHarness](https://github.com/justrach/nanoharness): the letter shapes and vertical metrics of [Geist](https://github.com/vercel/geist-font), with every sharp corner replaced by a small continuous curve so the text sits with rounded bubbles, cards and controls, and with more room between letters so small interface text is easier to read.
+**Geist with softened corners and a looser rhythm.** Nanosans has the letter shapes and vertical metrics of Geist, with every sharp corner replaced by a small continuous curve so the text sits with rounded bubbles, cards and controls, and with more room between letters so small interface text is easier to read.
+
+Letter widths, vertical metrics and OpenType features are unchanged from Geist, so line heights stay put. Kerning is looser and the word space wider, which makes typical interface text about 2% wider than Geist. [How Nanosans differs from Geist](#how-nanosans-differs-from-geist) has the details.
+
+| Style | Weight | Files |
+| --- | --- | --- |
+| Regular, Italic | 400 | `Nanosans-Regular`, `Nanosans-Italic` |
+| Medium, Medium Italic | 500 | `Nanosans-Medium`, `Nanosans-MediumItalic` |
+| SemiBold, SemiBold Italic | 600 | `Nanosans-SemiBold`, `Nanosans-SemiBoldItalic` |
+| Bold, Bold Italic | 700 | `Nanosans-Bold`, `Nanosans-BoldItalic` |
+
+Every style has the same 975 glyphs as Geist, covering Latin and Cyrillic. The OpenType features are Geist's too:
+
+| Feature | Tags |
+| --- | --- |
+| Tabular and proportional figures | `tnum`, `pnum` |
+| Fractions, numerators, denominators | `frac`, `numr`, `dnom` |
+| Superscripts, subscripts, ordinals | `sups`, `subs`, `sinf`, `ordn` |
+| Case-sensitive punctuation | `case` |
+| Ligatures | `liga`, `dlig` |
+| Stylistic sets | `ss01` to `ss11` (`ss05` gives Geist's plain capital I) |
+
+## Nanosans Mono
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/mono-dark.svg">
+  <img src="docs/mono-light.svg" alt="Nanosans Mono drawn as outlines with each letter in a cell 1200 units wide, above a block of Zig code, the eight styles and the characters that are easy to confuse">
+</picture>
+
+**Google Sans Code with the same softened corners.** Its corners are softened the same way as Nanosans, so code and terminal text match the interface text beside them. The corner size is matched to Nanosans at each weight.
+
+Nothing else changes from Google Sans Code. Every character is the same width, 0.6 of the font size, and the 687 glyphs, the accents and the `ss01` stylistic set are the originals.
+
+| Style | Weight | Files |
+| --- | --- | --- |
+| Regular, Italic | 400 | `NanosansMono-Regular`, `NanosansMono-Italic` |
+| Medium, Medium Italic | 500 | `NanosansMono-Medium`, `NanosansMono-MediumItalic` |
+| SemiBold, SemiBold Italic | 600 | `NanosansMono-SemiBold`, `NanosansMono-SemiBoldItalic` |
+| Bold, Bold Italic | 700 | `NanosansMono-Bold`, `NanosansMono-BoldItalic` |
+
+## Together
 
 ![Nanosans specimen: Geist Bold and Nanosans Bold side by side, the four weights with italics, the character set, and two lines of code in Nanosans Mono](docs/specimen.png)
 
-- **Close to Geist.** Letter widths, vertical metrics and OpenType features are unchanged, so line heights stay put. Kerning is looser and the word space wider, which makes typical interface text about 2% wider than Geist.
-- **Eight styles.** Regular, Medium, SemiBold and Bold, each with an italic.
-- **A mono to match.** Nanosans Mono is [Google Sans Code](https://github.com/googlefonts/googlesans-code) with the same softened corners, in the same eight styles, for code and terminal text.
-- **Small.** About 40 KB per Nanosans style as WOFF2, and about 28 KB per Nanosans Mono style.
-- **Free.** SIL Open Font License 1.1, the same licence as Geist.
+![Nanosans and Nanosans Mono in a NanoHarness-style interface, in light and dark themes](docs/interface.png)
+
+The interface image is a mock drawn from NanoHarness's design document, not a screenshot of the app. The interface text is Nanosans and the code is Nanosans Mono.
 
 ## Install
 
@@ -31,7 +86,7 @@ From a terminal on macOS:
 git clone https://github.com/justrach/nanofont.git && cp nanofont/fonts/ttf/*.ttf ~/Library/Fonts/
 ```
 
-The families appear as **Nanosans** and **Nanosans Mono** in font menus.
+The families appear as **Nanosans** and **Nanosans Mono** in font menus. To use the mono in a terminal or an editor, choose Nanosans Mono in its font setting.
 
 ## Use on the web
 
@@ -61,40 +116,19 @@ For columns of numbers, turn on tabular figures:
 }
 ```
 
-## What is in the family
+## Where the files are
 
-| Style | Weight | Files |
-| --- | --- | --- |
-| Regular, Italic | 400 | `Nanosans-Regular`, `Nanosans-Italic` |
-| Medium, Medium Italic | 500 | `Nanosans-Medium`, `Nanosans-MediumItalic` |
-| SemiBold, SemiBold Italic | 600 | `Nanosans-SemiBold`, `Nanosans-SemiBoldItalic` |
-| Bold, Bold Italic | 700 | `Nanosans-Bold`, `Nanosans-BoldItalic` |
-
-Each style comes as TrueType in `fonts/ttf` and as WOFF2 in `fonts/webfonts`. Nanosans Mono has the same eight styles, in files named `NanosansMono-Regular`, `NanosansMono-Italic` and so on.
-
-Every Nanosans style has the same 975 glyphs as Geist, covering Latin and Cyrillic. The OpenType features are Geist's too:
-
-| Feature | Tags |
+| Path | What it holds |
 | --- | --- |
-| Tabular and proportional figures | `tnum`, `pnum` |
-| Fractions, numerators, denominators | `frac`, `numr`, `dnom` |
-| Superscripts, subscripts, ordinals | `sups`, `subs`, `sinf`, `ordn` |
-| Case-sensitive punctuation | `case` |
-| Ligatures | `liga`, `dlig` |
-| Stylistic sets | `ss01` to `ss11` (`ss05` gives Geist's plain capital I) |
+| `fonts/ttf` | TrueType files to install: eight `Nanosans-*` and eight `NanosansMono-*`. |
+| `fonts/webfonts` | The same sixteen styles as WOFF2, for the web. |
+| `nanosans.css` | `@font-face` rules for both families. |
+| `sources/geist` | The Geist fonts Nanosans is built from. |
+| `sources/googlesanscode` | The Google Sans Code fonts Nanosans Mono is built from. |
+| `tools` | The build script and the script that draws the outline images. |
+| `docs` | The images in this README and the pages that draw them. |
 
-## Nanosans Mono
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/mono-dark.svg">
-  <img src="docs/mono-light.svg" alt="Nanosans Mono drawn as outlines with each letter in a cell 1200 units wide, above a block of Zig code, the eight styles and the characters that are easy to confuse">
-</picture>
-
-Nanosans Mono is Google Sans Code with its corners softened the same way as Nanosans, so code and terminal text match the interface text beside them. The corner size is matched to Nanosans at each weight.
-
-Nothing else changes from Google Sans Code. Every character is the same width, 0.6 of the font size, and the 687 glyphs, the accents and the `ss01` stylistic set are the originals. Each style is about 28 KB as WOFF2.
-
-## How it differs from Geist
+## How Nanosans differs from Geist
 
 Every sharp corner and stroke end is replaced by a continuous curve, the kind macOS uses for window and icon corners. The curve leaves the edge early and turns gradually instead of following a circular arc.
 
@@ -116,10 +150,6 @@ The capital I has serifs by default, so it cannot be mistaken for a lowercase l.
 ```
 
 Letter shapes, letter widths and line heights are otherwise Geist's. Lines run about 2% wider in Regular and about 3% wider in Bold, so check labels that sit in fixed-width rows.
-
-![Nanosans and Nanosans Mono in a NanoHarness-style interface, in light and dark themes](docs/interface.png)
-
-The interface image is a mock drawn from NanoHarness's design document, not a screenshot of the app. The interface text is Nanosans and the code is Nanosans Mono.
 
 ## Build
 
