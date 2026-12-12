@@ -5,19 +5,27 @@
   <img src="docs/outline-light.svg" alt="The word Nanosans drawn as outlines, with every point and handle, its ascender, cap height, x-height, baseline and descender lines, and the advance width of each letter">
 </picture>
 
-**Geist with softened corners and a looser rhythm.** Nanosans is the interface typeface of [NanoHarness](https://github.com/justrach/nanoharness): the letter shapes and vertical metrics of [Geist](https://github.com/vercel/geist-font), with every sharp corner replaced by a small continuous curve so the text sits with rounded bubbles, cards and controls, and with more room between letters so small interface text is easier to read.
+**A text face for reading long responses in [NanoHarness](https://github.com/justrach/nanoharness).** Nanosans starts with [Geist](https://github.com/vercel/geist-font), softens the corners and adjusts the spacing so words stay together and the spaces between them are easy to see.
 
 ![Nanosans specimen: Geist Bold and Nanosans Bold side by side, the four weights with italics, the character set, and two lines of code in Nanosans Mono](docs/specimen.png)
 
-- **Close to Geist.** Letter widths, vertical metrics and OpenType features are unchanged, so line heights stay put. Kerning is looser and the word space wider, which makes typical interface text about 2% wider than Geist.
+- **Close to Geist.** Letter widths, vertical metrics and OpenType features are unchanged, so line heights stay put. Kerning is looser and the word space wider, so lines can wrap earlier.
 - **Eight styles.** Regular, Medium, SemiBold and Bold, each with an italic.
 - **A mono to match.** Nanosans Mono is [Google Sans Code](https://github.com/googlefonts/googlesans-code) with the same softened corners, in the same eight styles, for code and terminal text.
 - **Small.** About 40 KB per Nanosans style as WOFF2, and about 28 KB per Nanosans Mono style.
 - **Free.** SIL Open Font License 1.1, the same licence as Geist.
 
+## Design priorities
+
+**Reading comfort first, character legibility second, personality third.** Start by reading a full response in NanoHarness. The spacing should make it easy to follow each line and pick up the next one. Keep the rounding subtle.
+
+For a starting point, try Regular at 13 px with a 20 px line height and a column about 60 characters wide. Let the app set the line height so labels and tabs can stay compact.
+
+Compare changes side by side at 11, 12 and 13 px in light and dark themes. Start with paragraphs, then check sidebar labels and tabs in NanoHarness or the [interface mockup](docs/interface.html). Check that `I`, `l` and `1` stay distinct, that `rn` doesn’t read as `m`, and that small openings like the one in `e` stay clear in heavier weights. Watch for clipped labels and unexpected line breaks.
+
 ## Install
 
-The current version is 0.0.3. Download `Nanosans-0.0.3.zip` from the [latest release](https://github.com/justrach/nanofont/releases/latest), unzip it, then install the files in `fonts/ttf`: eight for Nanosans and eight for Nanosans Mono.
+This tree builds 0.0.4. To try it, install the files in `fonts/ttf`: eight for Nanosans and eight for Nanosans Mono. For the [latest published release](https://github.com/justrach/nanofont/releases/latest), download the ZIP and install the files in its `fonts/ttf` folder.
 
 | System | How |
 | --- | --- |
@@ -100,12 +108,14 @@ Every sharp corner and stroke end is replaced by a continuous curve, the kind ma
 
 The corner size follows the stroke weight, so Bold corners are rounder than Regular ones. Inner corners get a smaller curve than outer ones.
 
+At 11–13 px, the opening under the crossbar of `e` and the gaps above the stems of `i` and `j` can shrink below a pixel, especially in bold text. Nanosans shortens the lower tip of `e` and raises the two dots to leave 0.095 em of clearance before rounding. The shoulder of `r` stops 0.01 em earlier so `rn` stays distinct from `m` in words like “terminal”. These changes keep the original letter widths and leave punctuation and combining accents alone.
+
 The spacing is looser than Geist's in two ways:
 
-- **Kerning.** Geist kerns almost every pair of letters closer together, which reads as cramped at 11 to 13 px. Nanosans keeps half of that tightening. Pairs that Geist pushes apart are left alone.
-- **Word space.** 270 units, where 1000 units is the font size. Geist's is 250 in Regular and narrower in the heavier weights.
+- **Kerning.** Nanosans halves Geist's tightening, then gives back up to four more units, never more than half the remaining adjustment. This leaves a little more room in common pairs like `ee` without pulling pairs like `To` too far apart. Pairs that Geist pushes apart are left alone.
+- **Word space.** The space and no-break space are 290 units per 1000. At 13 px that adds about a quarter pixel per word compared with 0.0.3. There is no extra tracking across the line.
 
-Together these bring the gaps between letters close to those of [Katagami Round](https://github.com/Kevin-Liu-01/Katagami), which the spacing was measured against. No Katagami outlines are used.
+The original spacing reference was [Katagami Round](https://github.com/Kevin-Liu-01/Katagami). No Katagami outlines are used.
 
 The capital I has serifs by default, so it cannot be mistaken for a lowercase l. This is Geist's own alternate from `ss05`. Turning `ss05` on brings the plain I back:
 
@@ -115,7 +125,7 @@ The capital I has serifs by default, so it cannot be mistaken for a lowercase l.
 }
 ```
 
-Letter shapes, letter widths and line heights are otherwise Geist's. Lines run about 2% wider in Regular and about 3% wider in Bold, so check labels that sit in fixed-width rows.
+Letter shapes, letter widths and line heights are otherwise Geist's. Check labels that sit in fixed-width rows when updating from 0.0.3.
 
 ![Nanosans and Nanosans Mono in a NanoHarness-style interface, in light and dark themes](docs/interface.png)
 
@@ -143,18 +153,19 @@ The corner shape and the spacing are set by constants at the top of `tools/build
 
 | Constant | Value | What it controls |
 | --- | --- | --- |
-| `ROUND` | `0.09` | Size of an outer corner, as a share of the stem width. |
+| `ROUND` | `0.09` | Size of an outer corner, as a share of the stem width plus a 0.079 em foot allowance. |
 | `INNER` | `0.3` | Size of an inner corner, as a share of `ROUND`. |
 | `REACH` | `1.3` | How far the curve runs along each edge, relative to a circular arc. |
 | `HANDLE` | `0.72` | How tightly the curve hugs the corner. `0.56` would give a circular arc. |
-| `KERN` | `0.5` | Share of Geist's tightening kerning that is kept. `1` is Geist's kerning. |
-| `WORDSPACE` | `0.27` | Width of the word space, as a share of the font size. `0` keeps Geist's. |
+| `KERN` | `0.5` | Share of Geist's tightening kept before `EASE`. Setting `KERN` explicitly defaults `EASE` to zero. |
+| `EASE` | `4` | Maximum units to give back on a tightened pair after scaling. |
+| `WORDSPACE` | `0.29` | Width of the word space, as a share of the font size. `0` keeps Geist's. |
 | `PROMOTE` | `ss05` | Stylistic sets whose alternates become the default. `ss05` is the capital I with serifs. |
 | `TRACK` | `0` | Units of space added to each side of every glyph. |
 
-The stem width is measured from the lowercase `l` of each source font, which is how the corner size tracks the weight.
+Both families measure the stem across the middle of the lowercase `l` and add the same allowance for the foot of Geist’s upright `l`. This keeps the italic slant and Mono’s top serif from inflating the corner size.
 
-`ROUND`, `KERN`, `WORDSPACE`, `PROMOTE` and `TRACK` can also be set from the environment for one build. `MIX=0` turns the spacing changes and the serifed I off together, which gives Geist's spacing with softened corners:
+`ROUND`, `KERN`, `EASE`, `WORDSPACE`, `PROMOTE` and `TRACK` can also be set from the environment for one build. Use `EASE=0 WORDSPACE=0.27` for the previous spacing. `MIX=0` turns the spacing changes and the serifed I off together, which gives Geist's spacing with softened corners:
 
 ```bash
 MIX=0 python3 tools/build.py sources/geist fonts

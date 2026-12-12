@@ -2,9 +2,9 @@
 
 Nanosans is Geist with softened corners and a looser rhythm. Every sharp corner
 and stroke end is replaced by a continuous curve (the kind macOS uses for window
-and icon corners) whose size follows the stroke weight. Geist's tightening
-kerning is halved and the word space widened, which brings the gaps between
-letters close to Katagami Round's, and the capital I has serifs by default.
+and icon corners) whose size follows the stroke weight. A small allowance
+on tightening pairs and a wider word space separate words in running text.
+The capital I has serifs by default.
 Vertical metrics and OpenType features are Geist's.
 
     python3 tools/build.py sources/geist fonts
@@ -15,13 +15,14 @@ italic) instantiated from its variable fonts, every advance kept at 1200, no spa
     python3 tools/build.py sources/googlesanscode fonts
 
 Settings (environment variables override the defaults):
-    MIX=1           the looser rhythm: KERN=0.5 WORDSPACE=0.27 PROMOTE=ss05.
+    MIX=1           the reading rhythm: KERN=0.5 EASE=4 WORDSPACE=0.29 PROMOTE=ss05.
                     MIX=0 gives Geist's own spacing and plain I.
-    KERN=0.5        share of Geist's tightening (negative) pair kerning kept
-    WORDSPACE=0.27  word space and no-break space, in em; 0 keeps Geist's
+    KERN=0.5        share of Geist's tightening kept; an explicit KERN defaults EASE to 0
+    EASE=4          give back up to this many units, at most half the scaled tightening
+    WORDSPACE=0.29  word space and no-break space, in em; 0 keeps Geist's
     PROMOTE=ss05    make these stylistic sets' alternates the default (ss05: I with serifs);
                     the set's feature then brings back the original
-    ROUND=0.09      corner size, as a share of the stem width
+    ROUND=0.09      corner size, as a share of the stem width plus 0.079 em
     TRACK=0         units added to each side bearing of every glyph
 
 Needs fonttools and brotli.
@@ -37,8 +38,8 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.pens.basePen import BasePen
 
 FAMILY = "Nanosans"
-VERSION = "0.0.3"
-ROUND = float(os.environ.get("ROUND", "0.09"))   # convex corner size as a share of the stem width
+VERSION = "0.0.4"
+ROUND = float(os.environ.get("ROUND", "0.09"))
 INNER = 0.3       # inner (concave) corners get this share of ROUND
 REACH = 1.3       # how far the curve reaches along each edge, relative to a circular arc
 HANDLE = 0.72     # handle length toward the corner; 0.56 would be a circular arc
@@ -118,9 +119,10 @@ FAMILY = "Nanosans"
 XH_RAISE = int(os.environ.get("XH","36"))      # x-height 0.49 -> ~0.515 em, toward Geist's 0.53, for 11-13 px text
 TRACK = int(os.environ.get("TRACK","0"))          # units added to each side bearing; 0 is Geist's spacing
 GEIST = bool(os.environ.get("GEIST"))
-MIX = os.environ.get("MIX", "1") not in ("", "0")        # Katagami Round's rhythm: the three settings below
+MIX = os.environ.get("MIX", "1") not in ("", "0")        # reading settings below
 KERN = float(os.environ.get("KERN", "0.5" if MIX else "1"))         # share of Geist's negative pair kerning kept
-WORDSPACE = float(os.environ.get("WORDSPACE", "0.27" if MIX else "0"))   # word space in em; 0 keeps Geist's
+EASE = int(os.environ.get("EASE", "4" if MIX and "KERN" not in os.environ else "0"))
+WORDSPACE = float(os.environ.get("WORDSPACE", "0.29" if MIX else "0"))   # word space in em; 0 keeps Geist's
 PROMOTE = [t for t in os.environ.get("PROMOTE", "ss05" if MIX else "").split(",") if t]   # sets made default
 ASC, DESC = 1000, -300   # Geist's 1.3 em line box, cap height centred in it
 
@@ -318,10 +320,11 @@ def track(f, T, plan):
                 cv = lg.CaretValue[k] = copy.copy(cv); cv.Coordinate += 2 * T * (k + 1) if g in plan else sh[g]
     f["OS/2"].recalcAvgCharWidth(f)
 
-# --- Katagami Round's rhythm (MIX): looser kerning, wider word space, disambiguating defaults ---
-def scale_kerning(f, k):
-    """Multiply every tightening (negative) pair adjustment by k, in both value records of glyph and
-    class pairs. Opening (positive) ones keep their size, so pairs they hold apart still clear.
+# --- Reading rhythm (MIX): looser kerning, wider word space, disambiguating defaults ---
+def scale_kerning(f, k, ease=0):
+    """Ease small adjustments proportionally more than large ones: a modest gap
+    helps dense lowercase pairs, but large corrections still need to tuck
+    diagonals and punctuation together. Never turn tightening into expansion.
     Mark positioning is not pair positioning and is left alone."""
     seen = set()
     def sc(v):
@@ -329,7 +332,9 @@ def scale_kerning(f, k):
         seen.add(id(v))
         for a in ("XAdvance", "XPlacement"):
             x = getattr(v, a, None)
-            if x and x < 0: setattr(v, a, round(x * k))
+            if x and x < 0:
+                scaled = round(x * k)
+                setattr(v, a, scaled + min(ease, -scaled // 2))
     for L in (f["GPOS"].table.LookupList.Lookup if "GPOS" in f else []):
         for st in L.SubTable:
             st = getattr(st, "ExtSubTable", st)
@@ -461,14 +466,54 @@ def soften_all(f, R, overlaps=False):
         glyf[g] = tp.glyph()
         if overlaps and old.flags[0] & 0x40: glyf[g].flags[0] |= 0x40   # OVERLAP_SIMPLE, for Apple's rasteriser
 
+def corner_size(f):
+    # Keep the foot allowance of Geist's upright l, but exclude the extra
+    # width from italic slant and Mono's top serif in both families.
+    return ROUND * (scan_stem(f) + 0.079 * f["head"].unitsPerEm)
+
+def open_ui_gaps(f):
+    """Keep a pixel of white at 11–13 px without widening labels."""
+    glyf = f["glyf"]
+    em = f["head"].unitsPerEm
+    slant = math.tan(math.radians(-f["post"].italicAngle))
+    # Move the dots along the slant, not the shared combining accent.
+    for name in ("i", "j"):
+        stem, dot = glyf[name].components
+        gap = dot.y + glyf[dot.glyphName].yMin - stem.y - glyf[stem.glyphName].yMax
+        lift = max(0, round(0.095 * em) - gap)
+        dot.y += lift
+        dot.x += round(lift * slant)
+
+    # Leave a little more daylight in rn without adding tracking. Geist's
+    # r ends in a short flat shoulder: retract only its two end points.
+    r = glyf["r"].coordinates
+    end = max(range(len(r)), key=lambda i: r[i][0])
+    for i in (end, end + 1):
+        x, y = r[i]
+        r[i] = x - round(0.010 * em), y
+
+    # On Geist's e the crossbar is the longest leftward line. The next
+    # rightward line is the cut across the lower tip. Shorten that tip
+    # along the bowl, leaving the crossbar and closed counter untouched.
+    e = glyf["e"]
+    xy = e.coordinates
+    lines = [i for i in range(1, e.endPtsOfContours[0] + 1) if e.flags[i-1] & e.flags[i] & 1]
+    bar = max(lines, key=lambda i: xy[i-1][0] - xy[i][0])
+    tip = next(i for i in lines if i > bar and xy[i][0] > xy[i-1][0])
+    gap = xy[bar][1] - xy[tip-1][1]
+    cut = max(0, round(0.095 * em) - gap)
+    for i in (tip-1, tip):
+        x, y = xy[i]
+        xy[i] = x - round(cut * (0.4 + slant)), y - cut
+
 def make(src, outdir):
-    f = TTFont(src); glyf = f["glyf"]
+    f = TTFont(src)
     nm = f["name"]; style = nm.getDebugName(17) or nm.getDebugName(2)
-    stem = glyf["l"].xMax - glyf["l"].xMin
     if PROMOTE: promote(f, PROMOTE)
-    if KERN != 1: scale_kerning(f, KERN)
+    if KERN != 1 or EASE: scale_kerning(f, KERN, EASE)
     plan = spread_plan(f) if TRACK else {}     # judged on Geist's own outlines, before softening
-    soften_all(f, stem * ROUND)
+    open_ui_gaps(f)
+    soften_all(f, corner_size(f))
     if TRACK: track(f, TRACK, plan)
     if WORDSPACE: word_space(f, WORDSPACE)
     finish(f, style, outdir, FAMILY, "Geist with softened, continuous corners. The interface face of NanoHarness.",
@@ -478,27 +523,18 @@ def make(src, outdir):
 MONO = "Nanosans Mono"
 MONO_WEIGHTS = ((400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"))
 PANOSE_WEIGHT = {400: 5, 500: 6, 600: 7, 700: 8}
-# Geist's l is its stem plus a foot 0.079 em long at every weight, and Nanosans sizes corners on that
-# whole width: ROUND x (stem + 0.079 em). The mono adds the same length to its own scanned stem, so its
-# corners come out the same size on screen as Nanosans's at the same weight.
-L_FOOT = 0.079
-
-def mono_corner(f):
-    return ROUND * (scan_stem(f) + L_FOOT * f["head"].unitsPerEm)
 
 def make_mono(src, outdir):
     """Eight static styles from Google Sans Code's two variable fonts (upright and italic). Advances
     stay 1200 or 0: none of the sans spacing settings (MIX, KERN, WORDSPACE, PROMOTE, TRACK) apply.
-    The stem is scanned on l (whose top serif and foot would make its bounding box useless; see
-    mono_corner for how the corner size follows Nanosans's), and
-    overlapping contours are kept, as no overlap remover is assumed (skia-pathops)."""
+    Overlapping contours are kept, as no overlap remover is assumed (skia-pathops)."""
     from fontTools.varLib import instancer
     for w, name in MONO_WEIGHTS:
         f = instancer.instantiateVariableFont(TTFont(src), {"wght": w})
         italic = f["post"].italicAngle != 0
         style = ("Italic" if name == "Regular" else name + " Italic") if italic else name
         if "STAT" in f: del f["STAT"]
-        soften_all(f, mono_corner(f), overlaps=True)
+        soften_all(f, corner_size(f), overlaps=True)
         os2 = f["OS/2"]; bold = name == "Bold"
         os2.fsSelection = (os2.fsSelection & ~0x61) | (0x01 if italic else 0) | (0x20 if bold else 0) | \
                           (0x40 if not italic and not bold else 0)
